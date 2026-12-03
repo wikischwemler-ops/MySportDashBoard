@@ -1314,7 +1314,7 @@ function drawHeat(){
   const vis=A.filter(a=>ACT.filter==="all"||a.sp===ACT.filter);
   const byDay={};vis.forEach(a=>{const o=byDay[a.d]||(byDay[a.d]={n:0,h:0,km:0,first:a.id});o.n++;o.h+=a.dur/3600;o.km+=a.km;});
   const y0=+A[0].d.slice(0,4),y1=+A[A.length-1].d.slice(0,4),years=[];for(let y=y1;y>=y0;y--)years.push(y);
-  let r=UI.hr||"12m";if(r!=="12m"&&r!=="all"&&!years.includes(+r))r="12m";
+  const cy=String(new Date().getFullYear());let r=UI.hy||(years.includes(+cy)?cy:String(y1));if(r!=="12m"&&r!=="all"&&!years.includes(+r))r=years.includes(+cy)?cy:String(y1);
   const U=(y,m,d)=>new Date(Date.UTC(y,m,d)),iso=d=>d.toISOString().slice(0,10);
   const now=new Date(),tk=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,te=U(now.getFullYear(),now.getMonth(),now.getDate());
   const rows=r==="12m"?[[null,U(te.getUTCFullYear()-1,te.getUTCMonth(),te.getUTCDate()+1),te]]
@@ -1341,11 +1341,11 @@ function drawHeat(){
       <div class="hmbody"><div class="hmmon">${labels}</div><div class="hmgrid">${cells}</div></div></div>`;};
   const opts=[["12m","12 Monate"],...years.map(y=>[String(y),String(y)]),["all","Alle"]];
   box.innerHTML=`<div class="calhead"><div class="calnav"><h2 style="min-width:0;text-align:left">Trainingstage</h2></div>
-      <div class="seg" role="group" aria-label="Zeitraum">${opts.map(([k,l])=>`<button data-hr="${k}" aria-pressed="${k===r}">${l}</button>`).join("")}</div></div>
+      <label class="hmsel" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute,inherit)">Zeitraum<select id="hmyear" aria-label="Zeitraum" style="width:auto;min-width:130px">${opts.map(([k,l])=>`<option value="${k}"${k===r?" selected":""}>${l}</option>`).join("")}</select></label></div>
     <div class="hmscroll">${rows.map(row).join("")}</div>
     <div class="hmleg"><span>Stunden pro Tag${ACT.filter==="all"?"":" ("+SP[ACT.filter].l+")"}:</span><span><i></i>keine</span>${HM_LV.map(([,l],i)=>`<span><i class="l${i+1}"></i>${l}</span>`).join("")}<span>· Klick auf einen Tag öffnet ihn im Kalender</span></div>`;
   if(r==="12m"){const sc=box.querySelector(".hmscroll");sc.scrollLeft=sc.scrollWidth;}
-  box.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{UI.hr=b.dataset.hr;saveUI();drawHeat();});
+  box.querySelector("#hmyear").onchange=e=>{UI.hy=e.target.value;saveUI();drawHeat();};
   box.querySelectorAll(".hmgrid button").forEach(b=>b.onclick=()=>{const o=byDay[b.dataset.d];
     ACT.month=b.dataset.d.slice(0,7);ACT.sel=o.first;ACT.zoom=null;drawHeat();drawCalendar();drawDetail();
     document.getElementById("calp").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
