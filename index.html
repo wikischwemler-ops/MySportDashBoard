@@ -318,6 +318,37 @@ h3.sh{font-family:var(--f-display);font-weight:600;font-size:16px;margin:0 0 8px
 .sl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px 22px}
 .sl-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px 22px}
 tr.sl-few td{color:var(--muted)}
+.evt-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 26px;align-items:center}
+@media (max-width:720px){.evt-hero{grid-template-columns:1fr}}
+.evt-cd{display:flex;gap:14px}.evt-cd div{text-align:center;min-width:64px}.evt-cd b{display:block;font:700 40px/1 var(--f-mono);color:var(--c)}.evt-cd small{color:var(--muted);font-size:11.5px}
+.evt-hero h3{margin:4px 0 0;font-size:20px;color:var(--c)}.evt-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.evt-next{display:flex;flex-direction:column;gap:6px;text-align:right;font-size:12.5px}.evt-next span{display:block;color:var(--muted);font-family:var(--f-mono)}
+.evt-badge{display:inline-block;font:600 11px var(--f-mono);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.evt-badge.goal{background:none;border:1px dashed var(--c)}
+.evt-tl{position:relative;height:262px;margin:6px 10px 0}
+.evt-axis{position:absolute;left:0;right:0;top:125px;height:4px;background:linear-gradient(90deg,var(--good),var(--line) 12%,var(--line));border-radius:2px}
+.evt-axis::after{content:"";position:absolute;right:-10px;top:-7px;border-left:14px solid var(--line);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.evt-tick{position:absolute;top:121px;width:1px;height:12px;background:var(--muted)}.evt-tick span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:11px var(--f-mono);color:var(--muted);white-space:nowrap}
+.evt-today{position:absolute;top:92px;left:0;transform:translateX(-50%);text-align:center}.evt-today b{display:block;width:14px;height:14px;border-radius:50%;background:var(--good);margin:26px auto 0;box-shadow:0 0 0 4px color-mix(in srgb,var(--good) 25%,transparent)}
+.evt-today span{position:absolute;top:0;left:50%;font:600 11.5px var(--f-mono);color:var(--good);white-space:nowrap}
+.evt-ev{position:absolute;top:0;height:262px;width:0}
+.evt-ev .dot{position:absolute;top:119px;left:-8px;width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid var(--panel)}
+.evt-ev .stem{position:absolute;left:-1px;width:2px;background:var(--c)}
+.evt-ev .card{position:absolute;left:0;transform:translateX(-50%);width:210px;background:var(--bg);border:1px solid var(--c);border-radius:10px;padding:7px 10px;font-size:12.5px}
+.evt-ev .card.goal{border-style:dashed}
+.evt-ev.up .card{bottom:162px}.evt-ev.up .stem{top:92px;height:28px}.evt-ev.dn .card{top:158px}.evt-ev.dn .stem{top:134px;height:24px}
+.evt-ev .card b{display:block;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.evt-ev .card .in{font:700 15px var(--f-mono)}.evt-ev .card .d{color:var(--muted);font-size:11.5px}
+.evt-more{position:absolute;right:0;bottom:0;font:11.5px var(--f-mono);color:var(--muted)}
+.evt-empty{position:absolute;left:12%;right:0;top:60px;color:var(--muted);font-size:13px;text-align:center}
+.evt-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:10px}.evt-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px;vertical-align:-1px}
+.evt-leg i.goal{background:none;border:1px dashed var(--muted)}
+.evt-list{display:flex;flex-direction:column;gap:8px}
+.evt-row{display:grid;grid-template-columns:28px minmax(0,1.6fr) minmax(120px,.8fr) minmax(170px,1fr) minmax(110px,1fr);gap:6px 16px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:0 10px 10px 0;padding:9px 12px}
+.evt-row.goal{border-style:dashed;border-left-style:dashed}.evt-row.out{opacity:.45}
+@media (max-width:760px){.evt-row{grid-template-columns:24px 1fr}.evt-row>*:nth-child(n+3){grid-column:2}}
+.evt-row .arr{color:var(--c);font:700 18px var(--f-mono)}.evt-row .n b{display:block}.evt-row .n>span{color:var(--muted);font-size:12px}
+.evt-row .dt{font:12.5px var(--f-mono);color:var(--muted)}.evt-row .rest{font:700 16px var(--f-mono);color:var(--c)}.evt-row .rest small{display:block;font:400 11.5px var(--f-mono);color:var(--muted)}
+.evt-row .bar{height:6px;border-radius:3px;background:var(--soft);position:relative}.evt-row .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--c)}
 .wodlg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
 .wodlg[hidden]{display:none}
 .wodbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;width:min(760px,100%)}
@@ -1012,6 +1043,46 @@ function renderSleepTraining(view,NN){
     ${G.map(([l,f])=>{const L=rows.filter(f);return`<tr${L.length<3?' class="sl-few"':""}><td style="text-align:left;font-family:var(--f-body)">${l}</td><td>${L.length}</td><td>${cell(L,"score",0)}</td><td>${cell(L,"hrv",0,"ms")}</td><td>${cell(L,"rhr",0,"bpm")}</td><td>${cell(L,"dp",0,"%")}</td><td>${L.length?hm(avg(L.map(r=>r.dur))):"–"}</td></tr>`;}).join("")}
     </tbody></table></div>
     <p class="ro-note">Grau = weniger als 3 Nächte, noch nicht aussagekräftig. Mit jeder gemessenen Nacht wird der Vergleich belastbarer; nach 3–4 Wochen siehst du, wie stark harte oder späte Einheiten deine Erholung in der Nacht drücken.</p></section>`));
+}
+// ---- Reiter Events: nächster Wettkampf, Zeitstrahl ab heute (1 Monat / 6 Monate / 1 Jahr), Liste nah nach fern ----
+let EVR=12;   // Zeitraum in Monaten
+const evSport=n=>/ironman|triathlon|olymp|70\.3|duathlon|multisport/i.test(n)?["--other","Triathlon"]:/bike|rad|cycl|gravel|mtb/i.test(n)?["--bike","Rad"]:/swim|schwimm/i.test(n)?["--swim","Schwimmen"]:["--run","Lauf"];
+function renderEvents(view){
+  const P=DATA.plan||{},now=new Date();now.setHours(12,0,0,0);
+  const dOf=k=>new Date(k+"T12:00:00"),dTo=k=>Math.round((dOf(k)-now)/864e5);
+  const fd=(k,o)=>dOf(k).toLocaleDateString("de-DE",o||{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  const rest=n=>n===0?"heute":n===1?"morgen":`in ${n} Tagen`,wd=n=>`${Math.floor(n/7)} Wochen ${n%7} Tage`;
+  const L=(P.events||[]).map(e=>({...e,n:dTo(e.d),sp:evSport(e.name||"")})).filter(e=>e.n>=0).sort((a,b)=>a.n-b.n);
+  if(!L.length){view.append(h(`<div class="msg">Keine kommenden Wettkämpfe. Trag sie in Garmin Connect als Ereignis ein oder als Ziel unter „goals“ in config.json.</div>`));return;}
+  const col=e=>e.goal?"var(--muted)":`var(${e.sp[0]})`;
+  const hero=h(`<section class="panel"></section>`),tlp=h(`<section class="panel"></section>`),lst=h(`<section class="panel"></section>`);view.append(hero,tlp,lst);
+  const N=L[0];
+  hero.innerHTML=`<div class="ph"><h2>Nächster Wettkampf</h2><span class="note">Stand ${now.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}</span></div>
+    <div class="evt-hero" style="--c:${col(N)}"><div class="evt-cd"><div><b>${N.n}</b><small>Tage</small></div><div><b>${Math.floor(N.n/7)}</b><small>Wochen</small></div><div><b>${nf(N.n/30.44,1)}</b><small>Monate</small></div></div>
+      <div><span class="evt-badge${N.goal?" goal":""}">${N.goal?"Ziel":N.sp[1]}</span><h3>${N.name}</h3><div class="evt-meta">${fd(N.d,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}${N.km?` · ${nf(N.km,1)} km`:""}${N.loc?` · ${N.loc}`:""}</div></div>
+      <div class="evt-next">${L.slice(1,3).map(e=>`<div><b style="color:${col(e)}">${e.name}</b><span>${rest(e.n)}</span></div>`).join("")||`<span class="note">kein weiterer Termin</span>`}</div></div>`;
+  const draw=()=>{
+    const end=new Date(now);end.setMonth(end.getMonth()+EVR);const span=Math.round((end-now)/864e5),inR=L.filter(e=>e.n<=span),out=L.filter(e=>e.n>span),x=n=>n/span*100;
+    // Marken: 1 Monat = Montage, sonst Monatsanfänge
+    let ticks="";const d=new Date(now);
+    if(EVR===1){d.setDate(d.getDate()+((8-d.getDay())%7||7));for(;d<=end;d.setDate(d.getDate()+7)){const n=Math.round((d-now)/864e5);ticks+=`<div class="evt-tick" style="left:${x(n)}%"><span>${d.toLocaleDateString("de-DE",{day:"numeric",month:"numeric"})}</span></div>`;}}
+    else{d.setDate(1);d.setMonth(d.getMonth()+1);for(;d<=end;d.setMonth(d.getMonth()+1)){const n=Math.round((d-now)/864e5);ticks+=`<div class="evt-tick" style="left:${x(n)}%"><span>${d.toLocaleDateString("de-DE",d.getMonth()===0?{month:"short",year:"2-digit"}:{month:"short"})}</span></div>`;}}
+    tlp.innerHTML=`<div class="ph"><h2>Zeitstrahl</h2><span class="right"><span class="note">${inR.length} von ${L.length} Terminen in diesem Zeitraum</span>
+      <div class="seg" role="group" aria-label="Zeitraum">${[[1,"1 Monat"],[3,"3 Monate"],[6,"6 Monate"],[12,"1 Jahr"]].map(([m,l])=>`<button data-evr="${m}" aria-pressed="${EVR===m}">${l}</button>`).join("")}</div></span></div>
+      <div class="evt-tl"><div class="evt-axis"></div><div class="evt-today"><span>Heute</span><b></b></div>${ticks}
+        ${inR.map((e,i)=>{const p=x(e.n),sh=p<12?8:p>88?92:50;return`<div class="evt-ev ${i%2?"dn":"up"}" style="left:${p}%;--c:${col(e)}"><span class="stem"></span><span class="dot"></span>
+          <div class="card${e.goal?" goal":""}" style="transform:translateX(-${sh}%)"><b>${e.name}</b><span class="in">${rest(e.n)}</span> <span class="d">· ${Math.floor(e.n/7)} Wo</span><br><span class="d">${fd(e.d)}${e.km?` · ${nf(e.km,1)} km`:""}</span></div></div>`;}).join("")}
+        ${inR.length?"":`<div class="evt-empty">Kein Wettkampf in diesem Zeitraum. Nächster: <b>${N.name}</b> ${rest(N.n)} (${fd(N.d)}).</div>`}
+        ${out.length?`<div class="evt-more">→ ${out.length} ${out.length>1?"weitere Termine":"weiterer Termin"} später, nächster ${rest(out[0].n)}</div>`:""}</div>
+      <div class="evt-leg">${[["--run","Lauf / Trail"],["--other","Triathlon"],["--bike","Rad"],["--swim","Schwimmen"]].map(([v,l])=>`<span style="--c:var(${v})"><i></i>${l}</span>`).join("")}<span><i class="goal"></i>Ziel, nicht in Garmin (config.json → goals)</span></div>`;
+    tlp.querySelectorAll("[data-evr]").forEach(b=>b.onclick=()=>{EVR=+b.dataset.evr;draw();});
+    lst.innerHTML=`<div class="ph"><h2>Alle Termine, nah nach fern</h2><span class="note">Balken = Restzeit im gewählten Zeitraum · ausgegraut = später</span></div>
+      <div class="evt-list">${L.map(e=>`<div class="evt-row${e.n>span?" out":""}${e.goal?" goal":""}" style="--c:${col(e)}"><span class="arr">→</span>
+        <div class="n"><b>${e.name}</b><span><span class="evt-badge${e.goal?" goal":""}">${e.goal?"Ziel":e.sp[1]}</span> ${e.loc||""}${e.km?` · ${nf(e.km,1)} km`:""}</span></div>
+        <div class="dt">${fd(e.d)}</div><div class="rest">${rest(e.n)}<small>${wd(e.n)} · ${nf(e.n/30.44,1)} Monate</small></div>
+        <div class="bar"><i style="width:${Math.min(100,e.n/span*100)}%"></i></div></div>`).join("")}</div>`;
+  };
+  draw();
 }
 // ---- Laktatkurve (Modell) aus Garmins Schwelle und der Pace bei Referenzpuls ----
 // Anker: LT2 = Garmin-Laktatschwelle ≈ 4 mmol/l, LT1 bei 87 % der Schwellen-HF ≈ 2 mmol/l, Ruhewert 1 mmol/l.
@@ -1906,7 +1977,7 @@ function drawRoute(det){
 
 function renderTabs(){
   const t=document.getElementById("tabs");
-  const all=[{id:"overview",label:"Überblick"},...(DATA.plan?[{id:"plan",label:"Training"}]:[]),...(DATA.series["run.pref"]?[{id:"coach",label:"Laufoptimum"}]:[]),...(DATA.sleep&&DATA.sleep.nights&&DATA.sleep.nights.length?[{id:"sleep",label:"Schlaf"}]:[]),{id:"acts",label:"Aktivitäten"},...DATA.groups,{id:"explore",label:"Vergleich"}];
+  const all=[{id:"overview",label:"Überblick"},...(DATA.plan?[{id:"plan",label:"Training"}]:[]),...(DATA.plan&&(DATA.plan.events||[]).length?[{id:"events",label:"Events"}]:[]),...(DATA.series["run.pref"]?[{id:"coach",label:"Laufoptimum"}]:[]),...(DATA.sleep&&DATA.sleep.nights&&DATA.sleep.nights.length?[{id:"sleep",label:"Schlaf"}]:[]),{id:"acts",label:"Aktivitäten"},...DATA.groups,{id:"explore",label:"Vergleich"}];
   if(!all.some(x=>x.id===TAB))TAB="overview";
   t.innerHTML=all.map(g=>`<button class="tab" role="tab" data-id="${g.id}" aria-selected="${g.id===TAB}" style="${COLORS[g.id]?`--c:var(${COLORS[g.id]})`:""}">${COLORS[g.id]?'<span class="dot"></span>':""}${g.label}</button>`).join("");
   t.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{TAB=b.dataset.id;save();render();});
@@ -1915,9 +1986,9 @@ function render(){
   if(!DATA)return;killCharts();renderTabs();
   document.querySelectorAll("#range button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===RANGE));
   const view=document.getElementById("view");view.innerHTML="";
-  document.getElementById("range").hidden=TAB==="acts"||TAB==="plan"||TAB==="sleep";
+  document.getElementById("range").hidden=TAB==="acts"||TAB==="plan"||TAB==="sleep"||TAB==="events";
   ACT.charts.forEach(c=>c.destroy());ACT.charts=[];ACT.routeCv=null;
-  if(TAB==="overview")renderOverview(view);else if(TAB==="plan")renderTraining(view);else if(TAB==="coach")renderCoach(view);else if(TAB==="sleep")renderSleep(view);else if(TAB==="acts")renderActs(view);else if(TAB==="explore")renderExplorer(view);
+  if(TAB==="overview")renderOverview(view);else if(TAB==="plan")renderTraining(view);else if(TAB==="coach")renderCoach(view);else if(TAB==="events")renderEvents(view);else if(TAB==="sleep")renderSleep(view);else if(TAB==="acts")renderActs(view);else if(TAB==="explore")renderExplorer(view);
   else renderGroup(view,DATA.groups.find(g=>g.id===TAB));
   charts.forEach(c=>{if(!c._det&&c.options&&c.options.scales&&c.options.scales.x&&c.options.scales.x.min!=null)wheelZoom(c);});
   if(BIG)drawBig();

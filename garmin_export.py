@@ -887,6 +887,12 @@ def run_export(tokens=None, years=4.0, out=None, full=False, no_health=False, in
         data["trainstat"] = build_trainstat(fetch_status_daily(g, end, a.full), acts)
         data["sleep"] = fetch_sleep(g, end, a.full)
     data["plan"] = fetch_plan(g, end)
+    # eigene Ziele aus config.json ("goals"), die nicht als Wettkampf in Garmin stehen; im Reiter Events gestrichelt
+    have = {e["d"] for e in data["plan"]["events"]}
+    for x in load_config().get("goals") or []:
+        if x.get("d") and x.get("name") and x["d"] not in have:
+            data["plan"]["events"].append({"d": x["d"], "name": x["name"], "loc": x.get("loc"), "km": x.get("km"), "primary": False, "goal": True})
+    data["plan"]["events"].sort(key=lambda e: e["d"] or "")
     log(f"Trainingsplan: {len(data['plan']['items'])} geplante Workouts, {len(data['plan']['events'])} Wettkämpfe")
     act_list = data.pop("activities")          # Einzelaktivitäten getrennt von den Kennlinien
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
