@@ -20,6 +20,8 @@ Dashboard für alle Garmin-Connect-Daten seit der ersten Aufzeichnung (Lauf am 2
 
 Aufrufe: `python garmin_export.py [--years 4] [--tokens PFAD] [--full]`, `python garmin_dashboard.py [--update-only [--full]]`. Abhängigkeit: `garminconnect>=0.2.25` (Workflow zusätzlich `cryptography`).
 
+Demo-Daten: `python tools/demo_data.py [ordner]` erzeugt erfundene Daten (Standard `demo/`, in `.gitignore`) über dieselbe `build()`-Funktion; README-Bilder in `docs/screenshots/` stammen daraus (Chrome headless, `index.html#tab=<id>` öffnet einen Reiter direkt; Collage `hero.png` und `tour.gif` mit ffmpeg). Nie echte Daten in README-Bilder.
+
 Nie ins Repository (steht in `.gitignore`): `.garminconnect/`, `cache/`, `data.*`, `activities.*`, `work/`, `site/`, `state.enc`.
 
 ## Datenformat (`data.json`)

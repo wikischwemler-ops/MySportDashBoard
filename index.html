@@ -490,6 +490,7 @@ const sel={}; // gewählte Kennlinie je Reiter
 const optMA={}, optTrend={};
 const exp={a:"run.km",b:"fit.vo2run",c:"",norm:false};
 try{const s=JSON.parse(localStorage.getItem("gd-ui")||"{}");if(s.range!=null)RANGE=s.range;TREND=!!s.trend;}catch(e){}
+{const m=location.hash.match(/tab=([\w-]+)/);if(m)TAB=m[1];}   // Direktlink auf einen Reiter, z. B. index.html#tab=events
 const save=()=>{try{localStorage.setItem("gd-ui",JSON.stringify({range:RANGE,tab:TAB,trend:TREND}))}catch(e){}};
 
 // ---------- Formatierung ----------
