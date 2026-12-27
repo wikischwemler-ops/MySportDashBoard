@@ -12,7 +12,7 @@ neue Tage abgefragt werden.
 Aufruf:
     python garmin_export.py                 # normales Update
     python garmin_export.py --years 4       # Zeitraum
-    python garmin_export.py --tokens C:\\Users\\HP840G6\\.garminconnect
+    python garmin_export.py --tokens C:\\Users\\<Name>\\.garminconnect
     python garmin_export.py --full          # Cache ignorieren, alles neu holen
 """
 from __future__ import annotations

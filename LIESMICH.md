@@ -16,7 +16,7 @@ Danach werden nur noch neue Tage geholt, das dauert Sekunden.
 
 Das Programm sucht den Token-Ordner in dieser Reihenfolge:
 
-1. Pfad in `config.json` → `"tokens"` (Standard: `%USERPROFILE%\.garminconnect`, also z. B. `C:\Users\HP840G6\.garminconnect`)
+1. Pfad in `config.json` → `"tokens"` (Standard: `%USERPROFILE%\.garminconnect`, also z. B. `C:\Users\<Name>\.garminconnect`)
 2. Ordner `.garminconnect` **direkt neben dem Programm**
 3. `%USERPROFILE%\.garminconnect`
 
@@ -26,7 +26,7 @@ Die Tokens werden bei jedem Lauf aufgefrischt und bleiben etwa ein Jahr gültig.
 ## Auf einem anderen Computer
 
 1. Den ganzen Ordner kopieren (USB-Stick, Cloud).
-2. Deinen Ordner `C:\Users\HP840G6\.garminconnect` **in diesen Ordner** kopieren, sodass `…\Garmin_Dashboard\.garminconnect\` entsteht.
+2. Deinen Ordner `C:\Users\<Name>\.garminconnect` **in diesen Ordner** kopieren, sodass `…\Garmin_Dashboard\.garminconnect\` entsteht.
    In `config.json` dann `"tokens": null` setzen oder die Zeile so lassen: Ist der Standardpfad leer, nimmt das Programm automatisch den Ordner daneben.
 3. `Dashboard_starten.bat` bzw. `GarminDashboard.exe` starten.
 
