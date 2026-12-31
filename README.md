@@ -2,11 +2,11 @@
 
 Dashboard for all Garmin data since the first recording: running, cycling, swimming, sleep, fitness and races. It runs at home in the browser or on the go on GitHub Pages, encrypted there with your own password.
 
-![Overview with heart rate zones and training status](docs/screenshots/overview.png)
+| Training plan | Sleep | Overview |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/plan.png" alt="Training plan with week and month" width="270"> | <img src="docs/screenshots/sleep.png" alt="Sleep with one night in detail" width="270"> | <img src="docs/screenshots/overview.png" alt="Overview with heart rate zones and training status" width="270"> |
 
-![Training plan with week and month](docs/screenshots/plan.png)
-
-![Sleep with one night in detail](docs/screenshots/sleep.png)
+*Each picture is the whole page. Click one to enlarge it.*
 
 *All pictures show invented demo data.*
 

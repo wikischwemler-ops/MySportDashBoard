@@ -15,8 +15,6 @@ All data since your first recording · at home in the browser or encrypted on Gi
 
 ## ✨ What you get
 
-![Tour of the tabs](screenshots/tour.gif)
-
 | | |
 |---|---|
 | **📊 Overview** – heart rate zones, training status with recommendation, running optimization, lactate curve | ![Overview](screenshots/overview.png) |
