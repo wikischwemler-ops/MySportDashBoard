@@ -26,4 +26,4 @@ python -m http.server -d demo 8000
 
 Then open <http://localhost:8000>.
 
-With your own data: run `Dashboard_starten.bat` and sign in to Garmin once (needs Python 3). GitHub Pages, security and files: [manual (German)](docs/handbuch.md).
+With your own data: run `Dashboard_starten.bat` and sign in to Garmin once (needs Python 3). GitHub Pages, security and files: [manual](docs/manual.md).
