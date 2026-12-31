@@ -1,29 +1,29 @@
 # MySportDashBoard
 
-Dashboard für alle Garmin-Daten seit der ersten Aufzeichnung: Laufen, Rad, Schwimmen, Schlaf, Fitness und Wettkämpfe. Es läuft zuhause im Browser oder unterwegs auf GitHub Pages, dort mit dem eigenen Passwort verschlüsselt.
+Dashboard for all Garmin data since the first recording: running, cycling, swimming, sleep, fitness and races. It runs at home in the browser or on the go on GitHub Pages, encrypted there with your own password.
 
-![Überblick mit Herzfrequenzzonen und Trainingsstatus](docs/screenshots/overview.png)
+![Overview with heart rate zones and training status](docs/screenshots/overview.png)
 
-![Trainingsplan mit Woche und Monat](docs/screenshots/plan.png)
+![Training plan with week and month](docs/screenshots/plan.png)
 
-![Schlaf mit einer Nacht im Detail](docs/screenshots/sleep.png)
+![Sleep with one night in detail](docs/screenshots/sleep.png)
 
-*Alle Bilder zeigen erfundene Demo-Daten.*
+*All pictures show invented demo data.*
 
-## Kurz gesagt
+## Key points
 
-- Trainingsstatus, Belastung, Laktatkurve und Empfehlungen
-- Trainingsplan aus Garmin Connect und Countdown zu Wettkämpfen
-- Schlaf, HRV, Ruhepuls und Gewicht im Verlauf
-- Jede Aktivität mit Kurven und Laufkinematik
+- Training status, load, lactate curve and recommendations
+- Training plan from Garmin Connect and countdown to races
+- Sleep, HRV, resting heart rate and weight over time
+- Every activity with charts and running kinematics
 
-## Ausprobieren ohne Garmin-Konto
+## Try it without a Garmin account
 
 ```bash
 python tools/demo_data.py
 python -m http.server -d demo 8000
 ```
 
-Danach <http://localhost:8000> öffnen.
+Then open <http://localhost:8000>.
 
-Mit eigenen Daten: `Dashboard_starten.bat` starten und einmal bei Garmin anmelden (Python 3 nötig). GitHub Pages, Sicherheit und Dateien: [Handbuch](docs/handbuch.md).
+With your own data: run `Dashboard_starten.bat` and sign in to Garmin once (needs Python 3). GitHub Pages, security and files: [manual (German)](docs/handbuch.md).
