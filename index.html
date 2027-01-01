@@ -786,7 +786,7 @@ function acwrGauge(v,st){
     ${m?`<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="6" fill="${st==="OPTIMAL"?"var(--good)":st==="LOW"?"var(--muted)":st==="HIGH"?"var(--fit)":"var(--bad)"}" stroke="var(--panel)" stroke-width="2"/>`:""}
     <text x="60" y="50" text-anchor="middle" class="ts-gv">${v!=null?nf(v,1):"–"}</text><text x="60" y="63" text-anchor="middle" class="ts-gl">ACWR</text></svg>`;
 }
-function spark(vals,c){
+function sparkSvg(vals,c){
   const v=vals.filter(x=>x!=null);if(v.length<2)return"";const lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1,n=vals.length;
   const p=vals.map((x,i)=>x==null?null:`${(i/(n-1)*100).toFixed(1)},${(28-(x-lo)/r*24).toFixed(1)}`).filter(Boolean).join(" ");
   return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" class="ts-sp"><polyline points="${p}" fill="none" stroke="${c}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
@@ -808,7 +808,7 @@ function renderTrainStat(view){
       <div class="ts-st" style="--c:var(--st${lv})"><span class="ts-dot"></span><div><b>${STATUS[lv]||"kein Status"}</b><small>${since?"seit "+since:""}${T.lf_fb?` · Load-Fokus ${LF_FB[T.lf_fb]||T.lf_fb}`:""}</small></div></div>
       <div class="ts-k"><small>Akute Last</small><b>${cur[2]??"–"}</b><span>Optimal ${cur[3]??"–"}–${cur[4]??"–"} · ${ACWR_DE[cur[7]]||cur[7]||""}</span></div>
       <div class="ts-k ts-gw">${acwrGauge(cur[6],cur[7])}</div>
-      <div class="ts-k"><small>VO2max Laufen</small><b>${vo2!=null?nf(vo2,1):"–"}</b><span>${dv!=null?`${dv>=0?"+":"−"}${nf(Math.abs(dv),1)} im Zeitraum`:""}</span>${spark(vo,css("--fit"))}</div>
+      <div class="ts-k"><small>VO2max Laufen</small><b>${vo2!=null?nf(vo2,1):"–"}</b><span>${dv!=null?`${dv>=0?"+":"−"}${nf(Math.abs(dv),1)} im Zeitraum`:""}</span>${sparkSvg(vo,css("--fit"))}</div>
     </div>
     <div class="ts-band" aria-label="Status je Tag">${D.map(r=>`<i style="--c:var(--st${TSLV[r[1]]||0})" title="${dl(r[0])}: ${STATUS[TSLV[r[1]]]||"kein Status"}"></i>`).join("")}</div>
     <div class="ts-adv ${(TSINFO.find(x=>x[0]===cur[1])||[])[2]||""}"><h3 class="ts-h">Empfehlung <span>Ziel: im grünen Bereich bleiben (Höchstform, Produktiv, Leistung halten) und die akute Last im grünen Band</span></h3>
