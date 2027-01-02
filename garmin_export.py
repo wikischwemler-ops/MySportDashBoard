@@ -399,14 +399,13 @@ def fetch_ranges(g, start, end):
         hs = call(g.get_hill_score, A, B) or {}
         for v in hs.get("hillScoreDTOList") or []:
             if v.get("overallScore"): out["hill"][v.get("calendarDate")] = v["overallScore"]
-    # Prognosen (monatlich)
-    try:
-        pr = call(g.get_race_predictions, start.isoformat(), end.isoformat(), "monthly") or []
-    except TypeError:
-        pr = []
-    for p in pr if isinstance(pr, list) else []:
-        d = p.get("calendarDate") or p.get("fromCalendarDate") or (f"{p.get('year')}-{int(p.get('month', 1)):02d}-15" if p.get("year") else None)
-        if d: out["pred"][d[:10]] = {k: p.get(k) for k in ("time5K", "time10K", "timeHalfMarathon", "timeMarathon")}
+    # Prognosen (monatlich; Garmin erlaubt höchstens ein Jahr je Abfrage)
+    for a in days(start, end, 365):
+        b = min(end, a + dt.timedelta(days=364))
+        pr = call(g.get_race_predictions, a.isoformat(), b.isoformat(), "monthly") or []
+        for p in pr if isinstance(pr, list) else []:
+            d = p.get("calendarDate") or p.get("fromCalendarDate") or (f"{p.get('year')}-{int(p.get('month', 1)):02d}-15" if p.get("year") else None)
+            if d: out["pred"][d[:10]] = {k: p.get(k) for k in ("time5K", "time10K", "timeHalfMarathon", "timeMarathon")}
     # Laktatschwelle (Garmin liefert Herzfrequenz, Pace und Leistung als Verlauf; je Jahr abfragen)
     def lt_items(obj, *keys):
         for k in keys:
