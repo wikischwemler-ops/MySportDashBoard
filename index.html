@@ -270,7 +270,7 @@ code{font-family:var(--f-mono);font-size:12px;background:var(--soft);padding:1px
 .kin .kleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}
 .kin .kmap{display:flex;gap:8px;align-items:stretch}.kin .kmap canvas{display:block;border-radius:6px}
 .kin .kmleg{font-size:12.5px;color:var(--muted);margin:8px 0 4px}.kin .kmleg table{border-collapse:collapse;font-variant-numeric:tabular-nums}
-.kin .kmleg th,.kin .kmleg td{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--line)}.kin .kmleg th{font-weight:500}
+.kin .kmleg th,.kin .kmleg td{padding:3px 12px 3px 0;text-align:left;white-space:normal;border-bottom:1px solid var(--line)}.kin .kmleg th{font-weight:500}
 .kin .kmleg td:first-child{color:var(--ink)}.kin .kmleg i{display:inline-block;width:28px;height:12px;border-radius:3px;vertical-align:middle}
 .kin .kmleg small{color:var(--muted)}.kin .kmleg p{margin:6px 0 0;max-width:110ch}
 .kin .kscale{display:flex;flex-direction:column;justify-content:space-between;font:11px var(--f-mono);color:var(--muted)}
@@ -596,7 +596,7 @@ function mainChart(canvas,id,ma=optMA[TAB],tr=optTrend[TAB]){
   charts.push(trendChart(canvas,{type:"line",data:{datasets:ds},options:o}));
 }
 function spark(canvas,s){const c=col(s.group),p=pts(s);
-  charts.push(new Chart(canvas,{type:"line",data:{datasets:[{data:p,borderColor:c,backgroundColor:c+"1f",fill:true,borderWidth:1.5,pointRadius:0,tension:.3}]},
+  charts.push(new Chart(canvas,{type:"line",data:{datasets:[{data:p,borderColor:c,backgroundColor:c+"1f",fill:true,borderWidth:1.5,pointRadius:p.length===1?2.5:0,pointBackgroundColor:c,tension:.3}]},
     options:{responsive:true,maintainAspectRatio:false,animation:false,events:[],plugins:{legend:{display:false},tooltip:{enabled:false}},
       scales:{x:{type:"linear",display:false,min:startTs(),max:END},y:{display:false,reverse:s.fmt==="pace"||s.fmt==="time"}}}}));}
 
